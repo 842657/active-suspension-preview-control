@@ -1,0 +1,2 @@
+﻿File,MaxAbsState,MaxAbsAccel,MinPhysicalLoad,WheelCross1mm_s,BodyCross1mm_s,PeakBody_m,PeakWheel_m,LateBodyPeak_m,LateWheelPeak_m
+signals.mat,0.82596759130312,4.00191676829697,2379.33650091567,2.03,2.07,0.0368950421428559,0.0540818364292299,3.17841066008169e-05,2.89024340345504e-06

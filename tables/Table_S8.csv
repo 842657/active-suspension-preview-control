@@ -1,0 +1,8 @@
+﻿Comparator configuration,Full-run reduction (%),Simultaneous 95% CI (%),Loss-and-recovery window reduction (%),Simultaneous 95% CI (%)
+Ungated preview expert,13.00,"[12.14, 13.88]",15.84,"[13.69, 17.97]"
+Fixed preview weight of 0.5,−0.04,"[−0.08, 0.01]",0.37,"[0.14, 0.62]"
+Fixed preview weight of 0,0.24,"[0.13, 0.35]",1.41,"[0.84, 2.04]"
+Fixed preview weight of 1,0.06,"[0.04, 0.08]",−0.04,"[−0.08, 0.00]"
+Fixed equal-weight fusion,11.79,"[10.91, 12.68]",16.41,"[14.26, 18.55]"
+Confidence-weighted fusion with raw preview,11.57,"[10.70, 12.45]",16.23,"[14.09, 18.34]"
+Confidence as input only,11.68,"[10.83, 12.56]",15.59,"[13.44, 17.76]"

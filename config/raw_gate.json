@@ -1,0 +1,9 @@
+{
+  "gateAuthorityHighConfidence": 0.08,
+  "gateAuthorityLowConfidence": 0.04,
+  "gateAuthorityRecoveryLambda": 0.9,
+  "gateInitialArmSamples": 15,
+  "gateTripDwellSamples": 15,
+  "gateRearmDwellSamples": 50,
+  "gateStartupWindowSamples": 50
+}

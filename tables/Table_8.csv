@@ -1,0 +1,4 @@
+﻿Controller,Body acceleration RMS (m/s²),Suspension travel RMS (mm),Dynamic tire load RMS (N),Applied force RMS (N)
+Passive suspension,1.512,15.331,1136.13,0.0
+LQR,1.426,11.777,1084.19,210.9
+Non-preview SAC,1.368,13.497,1187.43,260.3

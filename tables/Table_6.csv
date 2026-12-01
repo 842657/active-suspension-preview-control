@@ -1,0 +1,7 @@
+﻿Controller,Preview input and processing,Confidence and control authority,Role
+Passive suspension,None,None,Mechanical reference
+LQR,None,None,Model-based feedback reference
+Baseline non-preview SAC,None,None,Learned feedback reference
+Ideal-preview reference,True road height and accurate forward preview,None,Ideal input condition
+Ungated preview expert,Current road height and raw perturbed packets,None,Direct use of preview
+Full controller,"Current road height, received packets, and observation history","Gating, prediction checks, and tire-load constraints",Dual-expert control under perturbed input

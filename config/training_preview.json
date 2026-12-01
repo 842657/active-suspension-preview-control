@@ -1,0 +1,227 @@
+[
+  {
+    "Fmax": 3000,
+    "Ts": 0.01,
+    "actorLearnRate": 1E-5,
+    "actorPrimeCallCount": 3,
+    "bumpDuration_s": 0.25,
+    "bumpHeight_m": 0.05,
+    "bumpStart_s": 2,
+    "controllerID": 2901,
+    "correctionHiddenUnits": [
+      64,
+      64
+    ],
+    "correctionNormalizedActionLimit": 0.1,
+    "corruptionClipRatio": 8,
+    "corruptionSeedBase": 2.9015E+8,
+    "criticLearnRate": 0.0001,
+    "cs": 1000,
+    "curriculumMaximumNoiseRatios": [
+      0.3,
+      0.5
+    ],
+    "curriculumStage1Episodes": 15,
+    "entropyLearnRate": 1E-12,
+    "entropyWeight": 0.02,
+    "ks": 16812,
+    "kt": 190000,
+    "maxMiniBatchPerEpoch": 10,
+    "maxStepsPerEpisode": 1000,
+    "maximumInitialActionDifference": 1E-6,
+    "ms": 290,
+    "mu": 59,
+    "newGradientTrainingEpisodes": 30,
+    "numWarmStartSteps": 10000,
+    "observationClip": 5,
+    "policyUpdateFrequency": 2,
+    "previewFullPointCount": 50,
+    "previewPolicyIndices": [
+      1,
+      6,
+      12,
+      17,
+      23,
+      28,
+      34,
+      39,
+      45,
+      50
+    ],
+    "previewScale_m": 0.05,
+    "previewTime_s": 0.5,
+    "resetExperienceBufferBeforeTraining": true,
+    "rewardScale": 30,
+    "saveAgentEveryEpisodes": 5,
+    "scoreAveragingWindowLength": 10,
+    "sourceControllerID": 2601,
+    "targetEntropy": -1,
+    "targetSmoothFactor": 0.001,
+    "trainingCleanProbability": 0.5,
+    "trainingEpisodeDuration_s": 10,
+    "trainingMassScaleRange": [
+      0.9,
+      1.1
+    ],
+    "trainingRoadClasses": [
+      "B",
+      "C",
+      "D"
+    ],
+    "trainingSeedBase": 2.901E+8,
+    "trainingSpeedRange_mps": [
+      15,
+      25
+    ]
+  },
+  {
+    "Fmax": 3000,
+    "Ts": 0.01,
+    "actorLearnRate": 1E-5,
+    "actorPrimeCallCount": 3,
+    "bumpDuration_s": 0.25,
+    "bumpHeight_m": 0.05,
+    "bumpStart_s": 2,
+    "controllerID": 2902,
+    "correctionHiddenUnits": [
+      64,
+      64
+    ],
+    "correctionNormalizedActionLimit": 0.1,
+    "corruptionClipRatio": 8,
+    "corruptionSeedBase": 2.9025E+8,
+    "criticLearnRate": 0.0001,
+    "cs": 1000,
+    "curriculumMaximumNoiseRatios": [
+      0.3,
+      0.5
+    ],
+    "curriculumStage1Episodes": 15,
+    "entropyLearnRate": 1E-12,
+    "entropyWeight": 0.02,
+    "ks": 16812,
+    "kt": 190000,
+    "maxMiniBatchPerEpoch": 10,
+    "maxStepsPerEpisode": 1000,
+    "maximumInitialActionDifference": 1E-6,
+    "ms": 290,
+    "mu": 59,
+    "newGradientTrainingEpisodes": 30,
+    "numWarmStartSteps": 10000,
+    "observationClip": 5,
+    "policyUpdateFrequency": 2,
+    "previewFullPointCount": 50,
+    "previewPolicyIndices": [
+      1,
+      6,
+      12,
+      17,
+      23,
+      28,
+      34,
+      39,
+      45,
+      50
+    ],
+    "previewScale_m": 0.05,
+    "previewTime_s": 0.5,
+    "resetExperienceBufferBeforeTraining": true,
+    "rewardScale": 30,
+    "saveAgentEveryEpisodes": 5,
+    "scoreAveragingWindowLength": 10,
+    "sourceControllerID": 2602,
+    "targetEntropy": -1,
+    "targetSmoothFactor": 0.001,
+    "trainingCleanProbability": 0.5,
+    "trainingEpisodeDuration_s": 10,
+    "trainingMassScaleRange": [
+      0.9,
+      1.1
+    ],
+    "trainingRoadClasses": [
+      "B",
+      "C",
+      "D"
+    ],
+    "trainingSeedBase": 2.902E+8,
+    "trainingSpeedRange_mps": [
+      15,
+      25
+    ]
+  },
+  {
+    "Fmax": 3000,
+    "Ts": 0.01,
+    "actorLearnRate": 1E-5,
+    "actorPrimeCallCount": 3,
+    "bumpDuration_s": 0.25,
+    "bumpHeight_m": 0.05,
+    "bumpStart_s": 2,
+    "controllerID": 2903,
+    "correctionHiddenUnits": [
+      64,
+      64
+    ],
+    "correctionNormalizedActionLimit": 0.1,
+    "corruptionClipRatio": 8,
+    "corruptionSeedBase": 2.9035E+8,
+    "criticLearnRate": 0.0001,
+    "cs": 1000,
+    "curriculumMaximumNoiseRatios": [
+      0.3,
+      0.5
+    ],
+    "curriculumStage1Episodes": 15,
+    "entropyLearnRate": 1E-12,
+    "entropyWeight": 0.02,
+    "ks": 16812,
+    "kt": 190000,
+    "maxMiniBatchPerEpoch": 10,
+    "maxStepsPerEpisode": 1000,
+    "maximumInitialActionDifference": 1E-6,
+    "ms": 290,
+    "mu": 59,
+    "newGradientTrainingEpisodes": 30,
+    "numWarmStartSteps": 10000,
+    "observationClip": 5,
+    "policyUpdateFrequency": 2,
+    "previewFullPointCount": 50,
+    "previewPolicyIndices": [
+      1,
+      6,
+      12,
+      17,
+      23,
+      28,
+      34,
+      39,
+      45,
+      50
+    ],
+    "previewScale_m": 0.05,
+    "previewTime_s": 0.5,
+    "resetExperienceBufferBeforeTraining": true,
+    "rewardScale": 30,
+    "saveAgentEveryEpisodes": 5,
+    "scoreAveragingWindowLength": 10,
+    "sourceControllerID": 2603,
+    "targetEntropy": -1,
+    "targetSmoothFactor": 0.001,
+    "trainingCleanProbability": 0.5,
+    "trainingEpisodeDuration_s": 10,
+    "trainingMassScaleRange": [
+      0.9,
+      1.1
+    ],
+    "trainingRoadClasses": [
+      "B",
+      "C",
+      "D"
+    ],
+    "trainingSeedBase": 2.903E+8,
+    "trainingSpeedRange_mps": [
+      15,
+      25
+    ]
+  }
+]

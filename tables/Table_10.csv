@@ -1,0 +1,5 @@
+﻿Comparison,Roads,Paired reduction (%),Pointwise 95% CI (%)
+LQR vs. passive suspension,60,5.58,"[5.40, 5.76]"
+Non-preview SAC vs. passive suspension,60,8.77,"[8.36, 9.19]"
+Ideal-preview reference vs. non-preview SAC,60,2.38,"[2.31, 2.45]"
+Ideal-preview reference vs. the same policy with zero preview input,60,2.48,"[2.40, 2.55]"

@@ -1,0 +1,13 @@
+﻿Road set,Window,Reference,Paired reduction (%),Simultaneous 95% CI (%),Roads with improvement
+XP,Full run,LQR,15.67,"[14.78, 16.57]",47/48
+XP,Full run,Non-preview SAC,12.37,"[11.45, 13.30]",37/48
+XP,Full run,Ungated preview expert,13.00,"[12.11, 13.93]",36/48
+XP,Loss and recovery,LQR,20.83,"[18.79, 22.92]",46/48
+XP,Loss and recovery,Non-preview SAC,17.65,"[15.41, 19.84]",41/48
+XP,Loss and recovery,Ungated preview expert,15.84,"[13.61, 18.05]",38/48
+EV,Full run,LQR,15.14,"[14.13, 16.08]",23/24
+EV,Full run,Non-preview SAC,11.78,"[10.67, 12.76]",16/24
+EV,Full run,Ungated preview expert,12.42,"[11.36, 13.35]",16/24
+EV,Loss and recovery,LQR,19.96,"[17.21, 23.17]",21/24
+EV,Loss and recovery,Non-preview SAC,16.03,"[13.14, 19.34]",18/24
+EV,Loss and recovery,Ungated preview expert,14.20,"[11.34, 17.40]",17/24

@@ -1,0 +1,10 @@
+﻿Setting,Skill acquisition,Consolidation,Retention,Preview adaptation
+Episodes,1–100,101–250,251–800,1–30
+Actor learning rate,3e-4,1e-5,2e-6,1e-5
+Critic learning rate,3e-4,1e-4,1e-4,1e-4
+Reward scale,1,30,30,30
+Target smoothing factor,0.005,0.001,0.001,0.001
+Policy update frequency,1,2,2,2
+Maximum minibatches per epoch,100,25,10,10
+Entropy weight,Initially 1,0.02,0.02,0.02
+Entropy learning rate,3e-4,1e-12,1e-12,1e-12

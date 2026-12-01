@@ -1,0 +1,7 @@
+* -text
+*.mat binary
+*.mexw64 binary
+*.opju binary
+*.pdf binary
+*.png binary
+*.slx binary

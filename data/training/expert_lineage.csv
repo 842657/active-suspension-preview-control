@@ -1,0 +1,16 @@
+﻿Pair,Role,Seed,Episode
+1,feedback,2401,800
+1,source_feedback,1401,100
+1,source_preview,1601,150
+1,ideal,2601,
+1,preview,2901,25
+2,feedback,2402,800
+2,source_feedback,1402,100
+2,source_preview,1602,250
+2,ideal,2602,
+2,preview,2902,30
+3,feedback,2403,800
+3,source_feedback,1403,100
+3,source_preview,1603,300
+3,ideal,2603,
+3,preview,2903,30

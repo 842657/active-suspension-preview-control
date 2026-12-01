@@ -1,0 +1,77 @@
+{
+  "common": {
+    "Fmax": 3000,
+    "Ts": 0.01,
+    "cs": 1000,
+    "discountFactor": 0.99,
+    "episodeDuration_s": 20,
+    "experienceBufferLength": 1.0E+6,
+    "gradientThreshold": 1,
+    "hiddenUnits": 128,
+    "ks": 16812,
+    "kt": 190000,
+    "learningFrequency": -1,
+    "maxStepsPerEpisode": 2000,
+    "miniBatchSize": 256,
+    "ms": 290,
+    "mu": 59,
+    "numEpoch": 1,
+    "numWarmStartSteps": 10000,
+    "roadClasses": [
+      "B",
+      "C"
+    ],
+    "saveAgentEveryEpisodes": 50,
+    "scoreWindow": 50,
+    "speedRange_mps": [
+      15,
+      25
+    ],
+    "sprungMassScaleRange": [
+      0.9,
+      1.1
+    ],
+    "targetUpdateFrequency": 1,
+    "useCriticTargetEntropy": true
+  },
+  "episodes": [
+    100,
+    150,
+    550
+  ],
+  "stages": [
+    {
+      "RewardScale": 1,
+      "ActorLearnRate": 0.0003,
+      "CriticLearnRate": 0.0003,
+      "EntropyWeight": 1,
+      "EntropyLearnRate": 0.0003,
+      "TargetEntropy": -1,
+      "TargetSmoothFactor": 0.005,
+      "PolicyUpdateFrequency": 1,
+      "MaxMiniBatchPerEpoch": 100
+    },
+    {
+      "RewardScale": 30,
+      "ActorLearnRate": 1E-5,
+      "CriticLearnRate": 0.0001,
+      "EntropyWeight": 0.02,
+      "EntropyLearnRate": 1E-12,
+      "TargetEntropy": -1,
+      "TargetSmoothFactor": 0.001,
+      "PolicyUpdateFrequency": 2,
+      "MaxMiniBatchPerEpoch": 25
+    },
+    {
+      "RewardScale": 30,
+      "ActorLearnRate": 2E-6,
+      "CriticLearnRate": 0.0001,
+      "EntropyWeight": 0.02,
+      "EntropyLearnRate": 1E-12,
+      "TargetEntropy": -1,
+      "TargetSmoothFactor": 0.001,
+      "PolicyUpdateFrequency": 2,
+      "MaxMiniBatchPerEpoch": 10
+    }
+  ]
+}

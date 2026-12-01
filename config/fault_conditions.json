@@ -1,0 +1,20 @@
+{
+  "StaticCondition": {
+    "DelaySamples": 10,
+    "NoiseSigmaRatio": 0.5,
+    "OutlierRate": 0.05,
+    "OutlierAmplitudeSigma": 5,
+    "DropoutRate": 0.5
+  },
+  "DriftCondition": {
+    "ConditionID": 404,
+    "ConditionCode": "DRIFT_T025_S1000",
+    "FaultFamily": "DRIFT",
+    "FaultStart_s": 2,
+    "BurstDuration_s": 0,
+    "DriftTau_s": 0.25,
+    "DriftStdRatio": 10,
+    "BiasStdRatio": 0,
+    "DelaySamples": 0
+  }
+}

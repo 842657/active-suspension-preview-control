@@ -1,0 +1,30 @@
+{
+  "Fault": {
+    "Start_s": [
+      8,
+      20,
+      32
+    ],
+    "SoloDuration_s": 7,
+    "OverlapStart_s": 44,
+    "OverlapDuration_s": 4,
+    "Ramp_s": 0.1,
+    "FarZeroThrough_s": 0.17,
+    "FarFullFrom_s": 0.27,
+    "FarTau_s": 0.05,
+    "FarAmplitudeSigma": 2,
+    "FarOverlapAmplitudeSigma": 1,
+    "ProcessClipSD": 3,
+    "BiasSigma": 0.5,
+    "BiasOverlapSigma": 0.25,
+    "MissingRate": 0.5,
+    "MissingOverlapRate": 0.3,
+    "PacketStartsRelative_s": [
+      0.9,
+      3.2,
+      5.6
+    ],
+    "PacketDuration_s": 0.15,
+    "Filler": "Pointwise causal hold-last-valid; initialize to zr(1); transport mask retained"
+  }
+}

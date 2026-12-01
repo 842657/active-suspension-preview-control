@@ -1,0 +1,99 @@
+function [rawP50,transportValidity,details] = ...
+    mixed_fault(idealP50,zr,condition,seed,cfg)
+% Apply delay, noise, outliers, and point dropout in that order.
+
+arguments
+    idealP50 (:,:) double
+    zr (:,1) double
+    condition (1,1) struct
+    seed (1,1) double {mustBeInteger,mustBeNonnegative}
+    cfg (1,1) struct
+end
+
+[sampleCount,pointCount] = size(idealP50);
+assert(sampleCount==numel(zr) && pointCount==cfg.previewFullPointCount, ...
+    'mixed-corruption input dimensions differ.');
+assert(all(isfinite(idealP50),'all') && all(isfinite(zr)), ...
+    'mixed-corruption input contains a nonfinite value.');
+
+delaySamples = condition.DelaySamples;
+assert(delaySamples>=0 && delaySamples==round(delaySamples) && ...
+    delaySamples<pointCount,'Delay exceeds the preview horizon.');
+
+delayedP50 = zeros(size(idealP50));
+for k = 1:sampleCount
+    delayedP50(k,:) = idealP50(max(1,k-delaySamples),:);
+end
+
+roadSigma = std(zr,0);
+noiseSigma = condition.NoiseSigmaRatio*roadSigma;
+noiseStream = RandStream('mt19937ar','Seed',seed+11);
+noise = noiseSigma*randn(noiseStream,sampleCount,pointCount);
+
+outlierStream = RandStream('mt19937ar','Seed',seed+23);
+outlierMask = rand(outlierStream,sampleCount,pointCount)<condition.OutlierRate;
+outlierSigns = 2*(rand(outlierStream,sampleCount,pointCount)>=0.5)-1;
+outlierAmplitude = condition.OutlierAmplitudeSigma*roadSigma;
+outliers = outlierAmplitude*outlierSigns.*double(outlierMask);
+
+preDropout = delayedP50+noise+outliers;
+dropoutStream = RandStream('mt19937ar','Seed',seed+37);
+transportValidity = rand(dropoutStream,sampleCount,pointCount)>= ...
+    condition.DropoutRate;
+
+rawP50 = zeros(size(preDropout));
+lastValid = repmat(zr(1),1,pointCount);
+holdAge = zeros(1,pointCount);
+maximumHoldAge = 0;
+for k = 1:sampleCount
+    valid = transportValidity(k,:);
+    missing = ~valid;
+    lastValid(valid) = preDropout(k,valid);
+    rawP50(k,valid) = preDropout(k,valid);
+    rawP50(k,missing) = lastValid(missing);
+    holdAge(valid) = 0;
+    holdAge(missing) = holdAge(missing)+1;
+    maximumHoldAge = max(maximumHoldAge,max(holdAge));
+end
+
+delayIdentityError = 0;
+if delaySamples==0
+    delayIdentityError = max(abs(delayedP50-idealP50),[],'all');
+end
+cleanIdentityError = NaN;
+if condition.NoiseSigmaRatio==0 && condition.DropoutRate==0 && ...
+        delaySamples==0 && condition.OutlierRate==0
+    cleanIdentityError = max(abs(rawP50-idealP50),[],'all');
+    assert(isequal(rawP50,idealP50) && all(transportValidity,'all'), ...
+        'CLEAN identity is not bit exact.');
+end
+
+observedOutlierMask = outlierMask & transportValidity;
+validCount = nnz(transportValidity);
+details = struct( ...
+    'Method','FIXED_DELAY_GAUSSIAN_NOISE_SPARSE_OUTLIER_IID_DROPOUT', ...
+    'HandlingMethod','CAUSAL_POINTWISE_HOLD_LAST_VALID', ...
+    'CorruptionSeed',seed, ...
+    'RoadSigma_m',roadSigma, ...
+    'RequestedNoiseSigmaRatio',condition.NoiseSigmaRatio, ...
+    'RealizedNoiseRMS_m',rms(noise,'all'), ...
+    'RequestedDropoutRate',condition.DropoutRate, ...
+    'EmpiricalDropoutRate',mean(~transportValidity,'all'), ...
+    'RequestedDelaySamples',delaySamples, ...
+    'RequestedDelayMilliseconds',1000*delaySamples*cfg.Ts, ...
+    'RequestedOutlierRate',condition.OutlierRate, ...
+    'EmpiricalOutlierRateAmongDelivered', ...
+        nnz(observedOutlierMask)/max(validCount,1), ...
+    'OutlierAmplitudeSigma',condition.OutlierAmplitudeSigma, ...
+    'OutlierAmplitude_m',outlierAmplitude, ...
+    'MaximumHoldAgeSamples',maximumHoldAge, ...
+    'MaximumHoldAge_s',maximumHoldAge*cfg.Ts, ...
+    'DelayZeroIdentityMaximumError_m',delayIdentityError, ...
+    'CleanIdentityMaximumError_m',cleanIdentityError, ...
+    'RawPreviewErrorRMS_m',rms(rawP50-idealP50,'all'), ...
+    'RawPreviewErrorMaximum_m',max(abs(rawP50-idealP50),[],'all'), ...
+    'NoOracleControllerInputs',true);
+assert(all(isfinite(rawP50),'all'), ...
+    'mixed-corruption output contains a nonfinite value.');
+end
+

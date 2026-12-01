@@ -1,0 +1,36 @@
+function out=acceleration_spectrum(time,bodyAcceleration,cfg)
+
+arguments
+    time (:,1) double
+    bodyAcceleration (:,1) double
+    cfg (1,1) struct
+end
+assert(numel(time)==numel(bodyAcceleration),'signal/time length mismatch.');
+assert(all(isfinite(time)) && all(isfinite(bodyAcceleration)), ...
+    'PSD input is not finite.');
+keep=time>=time(1)+cfg.transientRemoval_s-10*eps(max(time));
+x=double(bodyAcceleration(keep)); x=x-mean(x);
+assert(numel(x)>=cfg.welchWindowSamples,'retained signal is too short.');
+window=hann(cfg.welchWindowSamples,'periodic');
+[Pxx,f]=pwelch(x,window,cfg.welchOverlapSamples,cfg.welchNFFT, ...
+    cfg.samplingFrequency_Hz,'onesided');
+Pxx=double(Pxx(:)); f=double(f(:));
+assert(all(isfinite(Pxx)) && all(Pxx>=0) && all(diff(f)>0));
+timeMeanSquare=mean(x.^2);
+spectralMeanSquare=bandpower(Pxx,f,'psd');
+parsevalRelativeError=abs(spectralMeanSquare-timeMeanSquare)/ ...
+    max(timeMeanSquare,realmin('double'));
+bandPower=zeros(cfg.bandCount,1);
+for b=1:cfg.bandCount
+    bandPower(b)=bandpower(Pxx,f, ...
+        [cfg.bandLower_Hz(b) cfg.bandUpper_Hz(b)],'psd');
+end
+out=struct('Frequency_Hz',f,'PSD_mps2_squared_per_Hz',Pxx, ...
+    'BandPower_mps2_squared',bandPower,'TimeMeanSquare_mps2_squared', ...
+    timeMeanSquare,'SpectralMeanSquare_mps2_squared',spectralMeanSquare, ...
+    'ParsevalRelativeError',parsevalRelativeError,'RetainedSampleCount',numel(x), ...
+    'WelchSegmentCount',floor((numel(x)-cfg.welchOverlapSamples)/ ...
+    (cfg.welchWindowSamples-cfg.welchOverlapSamples)), ...
+    'AllFinite',all(isfinite([Pxx;bandPower;timeMeanSquare; ...
+    spectralMeanSquare;parsevalRelativeError])));
+end

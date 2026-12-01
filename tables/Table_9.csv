@@ -1,0 +1,4 @@
+﻿Controller,Body acceleration RMS (m/s²),Suspension travel RMS (mm),Dynamic tire load RMS (N),Applied force RMS (N)
+Non-preview SAC,1.370,13.530,1189.90,261.2
+Ideal-preview reference,1.336,10.546,1189.40,269.7
+Same policy with zero preview input,1.371,14.066,1195.84,271.6

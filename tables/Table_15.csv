@@ -1,0 +1,5 @@
+﻿System,Online actors,Source actor parameters,Deployed mean-branch parameters,Online critics,Actor file size (KiB)
+Non-preview SAC,1,17666,17537,0,62.9
+Ideal-preview reference,1,54148,59396,0,208.9
+Ungated preview expert,1,59525,59396,0,208.9
+Full controller,2,77191,76933,0,272.0

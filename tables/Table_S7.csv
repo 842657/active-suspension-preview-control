@@ -1,0 +1,6 @@
+﻿Check,Condition,Result
+Static equilibrium,Zero initial state and zero input for 5 s,All states and outputs are zero
+Free vibration,Initial body displacement of 20 mm,"In the first and last 2 s, body displacement RMS is 6.407 and 0.000955 mm, respectively"
+Single bump,First displacement above 1 mm,"Wheel at 2.03 s, body at 2.07 s"
+Sampling sensitivity,"LQR with control periods of 5, 10, and 20 ms","Acceleration RMS of 0.4195, 0.4330, and 0.4594 m/s², respectively"
+Preview alignment,"Near and far ends, with 50-point and 10-point mappings","Lead times of 0.010 and 0.500 s, with zero mapping error"

@@ -1,0 +1,6 @@
+﻿Intermittent input,Duration,Preview disturbance
+Far-range timing disturbance,7 s,The nearest 170 ms of preview remain accurate
+Drift,7 s,Slowly varying bias during the specified interval
+Severe near-range mixed faults,7 s,"100 ms delay, noise SD of 0.5 road-height SD, outliers of ±5 road-height SD with 5% probability, and 50% point dropout"
+Overlapping events,4 s,"Two simultaneous faults per road from far-range timing disturbance, additive bias, and point dropout"
+Whole-packet loss,"150, 300 ms","Two interruptions in the first 16 s of each road, one of 150 ms and one of 300 ms"

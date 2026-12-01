@@ -1,0 +1,5 @@
+﻿Controller,Body acceleration RMS (m/s²),Applied force RMS (N),Time out of contact (%),Peak suspension travel (mm)
+Passive suspension,1.583,0.0,2.280,118.58
+LQR,1.487,219.4,1.972,95.03
+Non-preview SAC,1.421,271.0,2.735,111.35
+Ideal-preview reference,1.384,279.9,2.742,83.00

@@ -1,0 +1,5 @@
+﻿Controller,Online numerical payload (KiB),Working-set increase after warm-up (MiB)
+Non-preview SAC,68.50,2.44
+Ideal-preview reference,232.02,14.52
+Ungated preview expert,232.02,14.23
+Full controller,350.22,59.75

@@ -1,0 +1,11 @@
+﻿Parameter,Symbol,Value,Unit
+Sprung mass,m_s,290,kg
+Unsprung mass,m_u,59,kg
+Suspension stiffness,k_s,16812,N/m
+Suspension damping coefficient,c_s,1000,N·s/m
+Tire stiffness,k_t,190000,N/m
+Control period,T_s,10,ms
+Applied force limit,F_max,3000,N
+Suspension travel limit,"δ_s,lim",150,mm
+Tire deflection penalty threshold during training,"δ_t,lim",50,mm
+Default preview horizon,T_p,0.50,s

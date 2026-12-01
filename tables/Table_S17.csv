@@ -1,0 +1,6 @@
+﻿Policy role,Instance or seed,Use in this study
+Baseline non-preview actor,"2401, 2402, 2403",Episode 800 for each instance supplies the feedback action
+Source non-preview actor,"1401, 1402, 1403",Episode 100 for each instance supplies the source non-preview action
+Source preview actor,"1601, 1602, 1603","Episodes 150, 250, and 300, respectively, supply the source preview action"
+Ideal-preview reference,"2601, 2602, 2603",Baseline non-preview action plus 0.75 times the difference between source preview and source non-preview actions
+Actor adapted to Gaussian noise,"2901, 2902, 2903","Episodes 25, 30, and 30, respectively, supply the preview experts"

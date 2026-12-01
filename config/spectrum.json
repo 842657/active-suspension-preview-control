@@ -1,0 +1,18 @@
+{
+  "transientRemoval_s": 5,
+  "welchWindowSamples": 1024,
+  "welchOverlapSamples": 512,
+  "welchNFFT": 4096,
+  "samplingFrequency_Hz": 100,
+  "bandCount": 3,
+  "bandLower_Hz": [
+    0.5,
+    0.5,
+    8
+  ],
+  "bandUpper_Hz": [
+    2,
+    8,
+    15
+  ]
+}

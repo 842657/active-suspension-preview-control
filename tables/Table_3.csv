@@ -1,0 +1,12 @@
+﻿Parameter,Value or setting
+Discount factor,0.99
+Minibatch size,256
+Replay buffer capacity,"1,000,000"
+Warm-start steps,"10,000"
+Non-preview hidden layer widths,128–128
+Preview correction hidden layer widths,64–64
+Normalized correction limit,±0.10
+Residual transfer coefficient,0.75
+Probability of a clean episode during adaptation,0.50
+Maximum noise ratio in episodes 1–15 / 16–30,0.3/0.5
+Additional gradient training for the ideal-preview reference / gate,0/0

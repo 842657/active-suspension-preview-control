@@ -1,0 +1,4 @@
+﻿Configuration,Preview input and experts,Weighting rule
+Fixed equal-weight fusion,Raw preview and the same two experts,Both actions have a fixed weight of 0.5
+Confidence as input only,Raw preview and a fixed preview expert,"Confidence replaces the scalar input, with no fusion or retraining"
+Confidence-weighted fusion with raw preview,Raw preview and the same two experts,"The raw preview score sets fusion weights, without receiver processing"
